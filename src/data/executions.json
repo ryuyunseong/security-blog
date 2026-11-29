@@ -3035,6 +3035,70 @@
           }
         }
       ]
+    },
+    "u-48-mail-privacy-options": {
+      "recordedAt": "2026-11-29T18:35:45.797563+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29712-SP0",
+        "python": "3.12.1",
+        "shell": "powershell",
+        "scope": "가상 UTF-8 기록의 제한 옵션과 자료 수집 상태만 대조",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "reproduction": "article",
+      "preparationFiles": [
+        "u48_option_evidence.py",
+        "u48_options.txt",
+        "u48_typo.txt"
+      ],
+      "sourceCodeSha256": "d5070a07cfbae6bf1da42344fc21f48c1f38cb6240851e5291652744366a35f2",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u48_option_evidence.py u48_options.txt",
+          "recordedAt": "2026-11-29T18:35:45.797563+09:00",
+          "sourceCodeSha256": "6926b9930529d7903dfc79069193dc41f00021a3602426ec281b79358f0b0910",
+          "sourceFilesSha256": {
+            "u48_options.txt": "1c22fb2904289efb2945fb46f95f99f2caf650d30f3e1da0771e053949da549c",
+            "u48_option_evidence.py": "6926b9930529d7903dfc79069193dc41f00021a3602426ec281b79358f0b0910",
+            "u48_typo.txt": "ee7e3a90b1691335ab3a4974c574d7048dafb08c29dbbd621ef552cb1b6aa7b5"
+          },
+          "exitCode": 0,
+          "stdout": "1 noexpn=explicit novrfy=explicit\n2 noexpn=goaway novrfy=goaway\n3 noexpn=explicit novrfy=unlisted\n4 read-error noexpn=unknown novrfy=unknown\n5 not-collected noexpn=unknown novrfy=unknown\n",
+          "stderr": "",
+          "label": "두 제한의 근거와 수집 상태 다섯 줄",
+          "environment": {
+            "os": "Windows-11-10.0.29712-SP0",
+            "python": "3.12.1",
+            "shell": "powershell",
+            "scope": "가상 UTF-8 기록의 제한 옵션과 자료 수집 상태만 대조",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          }
+        },
+        {
+          "command": "python -I -B -X utf8 u48_option_evidence.py u48_typo.txt",
+          "recordedAt": "2026-11-29T18:35:48.631790+09:00",
+          "sourceCodeSha256": "6926b9930529d7903dfc79069193dc41f00021a3602426ec281b79358f0b0910",
+          "sourceFilesSha256": {
+            "u48_options.txt": "1c22fb2904289efb2945fb46f95f99f2caf650d30f3e1da0771e053949da549c",
+            "u48_option_evidence.py": "6926b9930529d7903dfc79069193dc41f00021a3602426ec281b79358f0b0910",
+            "u48_typo.txt": "ee7e3a90b1691335ab3a4974c574d7048dafb08c29dbbd621ef552cb1b6aa7b5"
+          },
+          "exitCode": 2,
+          "stdout": "rows-reported=0\n",
+          "stderr": "입력 오류: line 2: unknown or empty option in fixture\n",
+          "label": "단축 옵션 철자가 다른 둘째 줄",
+          "environment": {
+            "os": "Windows-11-10.0.29712-SP0",
+            "python": "3.12.1",
+            "shell": "powershell",
+            "scope": "가상 UTF-8 기록의 제한 옵션과 자료 수집 상태만 대조",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          }
+        }
+      ]
     }
   }
 }

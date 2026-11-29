@@ -2668,6 +2668,54 @@
           "u47_relay_ranges.py": "56d571e55c4f2fd2f1f58981bfc0b053baf6060fffb30552f6900694ddf98106"
         }
       }
+    },
+    "u-48-mail-privacy-options": {
+      "files": [
+        {
+          "source": "u48_option_evidence.py",
+          "name": "u48_option_evidence.py"
+        },
+        {
+          "source": "u48_options.txt",
+          "name": "u48_options.txt"
+        },
+        {
+          "source": "u48_typo.txt",
+          "name": "u48_typo.txt"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리. Windows PowerShell과 Git Bash에서 검증했어요. 메일 서버와 관리자 권한은 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u48_option_evidence.py u48_options.txt",
+          "exitCode": 0,
+          "expected": "둘째 줄에는 2 noexpn=goaway novrfy=goaway가 나와요. 숫자 종료 코드 0은 다섯 줄을 모두 해석했다는 뜻이에요."
+        },
+        {
+          "command": "python -I -B -X utf8 u48_option_evidence.py u48_typo.txt",
+          "exitCode": 2,
+          "expected": "표준 오류에 line 2가 나오고 표준 출력에는 rows-reported=0이 표시돼요. 숫자 종료 코드는 2예요."
+        }
+      ],
+      "notes": [
+        "빈 폴더에 풀고 README.md, 코드, 두 입력 파일이 있는 폴더에서 사용하는 셸의 명령만 실행하세요.",
+        "입력 한 줄은 독립된 사례예요. options 뒤에 쉼표로 나눈 이름을 적거나 read-error 또는 not-collected 한 단어로 자료 상태를 표시해요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-48-mail-privacy-options.zip",
+        "bytes": 4439,
+        "sha256": "a0d45cfc586af699fcb5e6a7e89e1bb9f7c28ab44b819f661f4d754421ce8994",
+        "members": {
+          "README.md": "5a838ac01745e37b4843f27b0f173a16f8770aa60443ba712c83cb69dae30fb2",
+          "u48_option_evidence.py": "6926b9930529d7903dfc79069193dc41f00021a3602426ec281b79358f0b0910",
+          "u48_options.txt": "1c22fb2904289efb2945fb46f95f99f2caf650d30f3e1da0771e053949da549c",
+          "u48_typo.txt": "ee7e3a90b1691335ab3a4974c574d7048dafb08c29dbbd621ef552cb1b6aa7b5"
+        }
+      }
     }
   }
 }

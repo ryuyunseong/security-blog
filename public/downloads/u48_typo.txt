@@ -1,0 +1,2 @@
+options noexpn,novrfy
+options goway
