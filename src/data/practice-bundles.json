@@ -2716,6 +2716,54 @@
           "u48_typo.txt": "ee7e3a90b1691335ab3a4974c574d7048dafb08c29dbbd621ef552cb1b6aa7b5"
         }
       }
+    },
+    "u-49-dns-patch-history": {
+      "files": [
+        {
+          "source": "u49_patch_history.py",
+          "name": "u49_patch_history.py"
+        },
+        {
+          "source": "u49_reviews.txt",
+          "name": "u49_reviews.txt"
+        },
+        {
+          "source": "u49_duplicate.txt",
+          "name": "u49_duplicate.txt"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리. Windows PowerShell과 Git Bash에서 검증했어요. BIND 설치나 관리자 권한은 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u49_patch_history.py u49_reviews.txt",
+          "exitCode": 0,
+          "expected": "셋째 행에 gap=32d excess=2d build=different가 표시돼요. 숫자 종료 코드 0은 다섯 행의 처리를 마쳤다는 뜻이에요."
+        },
+        {
+          "command": "python -I -B -X utf8 u49_patch_history.py u49_duplicate.txt",
+          "exitCode": 2,
+          "expected": "표준 오류에 line 2: dates must increase가 나오고 표준 출력에는 reported-rows=0이 표시돼요. 숫자 종료 코드는 2예요."
+        }
+      ],
+      "notes": [
+        "빈 폴더에 풀고 README.md와 코드, 입력 두 개가 있는 폴더에서 실행하세요. 각 단계에서 사용하는 셸의 블록 하나만 선택하세요.",
+        "30일은 이 가상 대장에 정한 점검 간격이에요. 빌드 표식과 날짜는 모두 예제 입력이에요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-49-dns-patch-history.zip",
+        "bytes": 5080,
+        "sha256": "48fa4873237d69a144269304639a6c3fc4f8e51373e520fdaedfa3b96b59e0fc",
+        "members": {
+          "README.md": "d6a1b19ca46272cfd6735d0b79706fb0b78458f6ff233115c264af820cb2b09d",
+          "u49_duplicate.txt": "6e4c61b941b704c3262e391c8eb5a82bdc04c2d9a2b6df786139e0eed82fbb01",
+          "u49_patch_history.py": "05edee49f42802c8ce912d3dd59020cc327bf4d42772b4e6dcffa0251fad1119",
+          "u49_reviews.txt": "8233deb55ee8a90866107375afa912237687b3667d07492ede3937cd5c181870"
+        }
+      }
     }
   }
 }

@@ -1,0 +1,5 @@
+2026-09-01|rev-a|observed|rev-a
+2026-09-30|rev-b|observed|rev-b
+2026-11-01|rev-c|observed|rev-b
+2026-11-15|rev-c|read-error|-
+2026-11-29|rev-c|not-collected|-
