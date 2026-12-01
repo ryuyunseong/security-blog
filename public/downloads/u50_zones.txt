@@ -1,0 +1,6 @@
+blue|east,west|listed|east,spare
+mint|east|listed|east
+white|east|none|-
+amber|east|all|-
+gray|east|read-error|-
+lilac|west|not-collected|-

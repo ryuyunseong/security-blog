@@ -4967,5 +4967,78 @@
     },
     "note": "두 날짜는 2026년의 가상 점검일이에요. 11월 1일에 적용 기록과 실행 기록의 빌드 표식이 달라요.",
     "caption": "두 날짜 사이의 실제 간격은 가운데 칸에 적었어요. 화살표 길이는 경과 일수에 비례하지 않아요."
+  },
+  "u-50-dns-zone-transfer-roster": {
+    "kind": "compare",
+    "title": "blue 존에서 승인한 보조 서버와 전송을 허용한 서버",
+    "nodes": [
+      [
+        "승인 대장",
+        "east와 west",
+        "spare 없음"
+      ],
+      [
+        "전송 허용",
+        "east와 spare",
+        "west 없음"
+      ]
+    ],
+    "scene": {
+      "layout": "compare",
+      "panels": [
+        {
+          "type": "table",
+          "title": "승인 대장",
+          "headers": [
+            "서버",
+            "blue 존"
+          ],
+          "rows": [
+            [
+              "east",
+              "승인"
+            ],
+            [
+              "west",
+              "승인"
+            ],
+            [
+              "spare",
+              "대장에 없음"
+            ]
+          ],
+          "selected": [
+            1
+          ]
+        },
+        {
+          "type": "table",
+          "title": "전송 허용",
+          "headers": [
+            "서버",
+            "blue 존"
+          ],
+          "rows": [
+            [
+              "east",
+              "허용"
+            ],
+            [
+              "west",
+              "목록에 없음"
+            ],
+            [
+              "spare",
+              "허용"
+            ]
+          ],
+          "selected": [
+            2
+          ]
+        }
+      ]
+    },
+    "note": "가상 blue 존의 두 목록에서 east는 공통이고 west는 승인 대장에만, spare는 허용 목록에만 있어요.",
+    "caption": "각 줄은 양쪽에서 같은 서버를 가리켜요. 두 목록의 서버 수가 같아도 서로 다른 서버가 들어갈 수 있어요."
   }
 }

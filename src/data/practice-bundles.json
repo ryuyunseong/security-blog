@@ -2764,6 +2764,53 @@
           "u49_reviews.txt": "8233deb55ee8a90866107375afa912237687b3667d07492ede3937cd5c181870"
         }
       }
+    },
+    "u-50-dns-zone-transfer-roster": {
+      "files": [
+        {
+          "source": "u50_transfer_roster.py",
+          "name": "u50_transfer_roster.py"
+        },
+        {
+          "source": "u50_zones.txt",
+          "name": "u50_zones.txt"
+        },
+        {
+          "source": "u50_invalid.txt",
+          "name": "u50_invalid.txt"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리. Windows PowerShell과 Git Bash에서 검증했어요. BIND 설치나 관리자 권한은 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u50_transfer_roster.py u50_zones.txt",
+          "exitCode": 0,
+          "expected": "첫 줄은 blue scope=listed extra=spare missing=west예요. 종료 코드 0은 여섯 줄을 처리했다는 뜻이에요."
+        },
+        {
+          "command": "python -I -B -X utf8 u50_transfer_roster.py u50_invalid.txt",
+          "exitCode": 2,
+          "expected": "표준 출력은 zones-reported=0이고 표준 오류는 입력 오류: line 2: inconsistent scope and list예요. 서로 맞지 않는 입력으로 종료 코드 2가 나와요."
+        }
+      ],
+      "notes": [
+        "존과 서버 이름은 가상 표식이에요. 각 행에서 승인 대장은 이미 확보한 것으로 가정해요. 실행에 필요한 두 입력은 ZIP에 들어 있어요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-50-dns-zone-transfer-roster.zip",
+        "bytes": 5020,
+        "sha256": "8d6963cf90c3f554af31f46ba2df0ef0d2a23ec6785e1f9c5328c02e8566655a",
+        "members": {
+          "README.md": "fafa6840a61e56dafd4c714ae4c613b17c8afc0b4207c385f6810cfe3f06b8ec",
+          "u50_invalid.txt": "59148b49ab3be00d306e8e7198a55727ff3a8ad10aa63509428bec92f7b24c90",
+          "u50_transfer_roster.py": "126bc5832e1af1eec4bc7a3673f8e3f9ec3ca8ce6e57968b5326ca9dd4dced3d",
+          "u50_zones.txt": "82ff7d9d69544a3edc6e584af91343e43420a12f5218127c0bfd1385aff7a102"
+        }
+      }
     }
   }
 }

@@ -3163,6 +3163,70 @@
           }
         }
       ]
+    },
+    "u-50-dns-zone-transfer-roster": {
+      "recordedAt": "2026-12-01T18:58:15.027356+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29712-SP0",
+        "python": "3.12.1",
+        "shell": "powershell",
+        "scope": "가상 승인 대장과 전송 허용 목록의 서버 표식 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "reproduction": "article",
+      "preparationFiles": [
+        "u50_transfer_roster.py",
+        "u50_zones.txt",
+        "u50_invalid.txt"
+      ],
+      "sourceCodeSha256": "15f185d03558826924ba4b2c3fc8f762d6927404e37d26506d357ba4f3640362",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u50_transfer_roster.py u50_zones.txt",
+          "recordedAt": "2026-12-01T18:58:15.027356+09:00",
+          "sourceCodeSha256": "126bc5832e1af1eec4bc7a3673f8e3f9ec3ca8ce6e57968b5326ca9dd4dced3d",
+          "sourceFilesSha256": {
+            "u50_invalid.txt": "59148b49ab3be00d306e8e7198a55727ff3a8ad10aa63509428bec92f7b24c90",
+            "u50_transfer_roster.py": "126bc5832e1af1eec4bc7a3673f8e3f9ec3ca8ce6e57968b5326ca9dd4dced3d",
+            "u50_zones.txt": "82ff7d9d69544a3edc6e584af91343e43420a12f5218127c0bfd1385aff7a102"
+          },
+          "exitCode": 0,
+          "stdout": "blue scope=listed extra=spare missing=west\nmint scope=listed extra=- missing=-\nwhite scope=none extra=- missing=east\namber scope=all extra=? missing=?\ngray scope=read-error extra=? missing=?\nlilac scope=not-collected extra=? missing=?\n",
+          "stderr": "",
+          "label": "여섯 존의 허용 범위와 대장 차이",
+          "environment": {
+            "os": "Windows-11-10.0.29712-SP0",
+            "python": "3.12.1",
+            "shell": "powershell",
+            "scope": "가상 승인 대장과 전송 허용 목록의 서버 표식 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          }
+        },
+        {
+          "command": "python -I -B -X utf8 u50_transfer_roster.py u50_invalid.txt",
+          "recordedAt": "2026-12-01T18:58:16.897243+09:00",
+          "sourceCodeSha256": "126bc5832e1af1eec4bc7a3673f8e3f9ec3ca8ce6e57968b5326ca9dd4dced3d",
+          "sourceFilesSha256": {
+            "u50_invalid.txt": "59148b49ab3be00d306e8e7198a55727ff3a8ad10aa63509428bec92f7b24c90",
+            "u50_transfer_roster.py": "126bc5832e1af1eec4bc7a3673f8e3f9ec3ca8ce6e57968b5326ca9dd4dced3d",
+            "u50_zones.txt": "82ff7d9d69544a3edc6e584af91343e43420a12f5218127c0bfd1385aff7a102"
+          },
+          "exitCode": 2,
+          "stdout": "zones-reported=0\n",
+          "stderr": "입력 오류: line 2: inconsistent scope and list\n",
+          "label": "미수집 상태와 서버 이름이 함께 있는 입력",
+          "environment": {
+            "os": "Windows-11-10.0.29712-SP0",
+            "python": "3.12.1",
+            "shell": "powershell",
+            "scope": "가상 승인 대장과 전송 허용 목록의 서버 표식 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          }
+        }
+      ]
     }
   }
 }
