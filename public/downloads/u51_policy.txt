@@ -1,0 +1,6 @@
+narrow rule A
+wide rule A,TXT
+static off -
+public open -
+partial read-error -
+absent missing -

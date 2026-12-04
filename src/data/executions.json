@@ -3227,6 +3227,69 @@
           }
         }
       ]
+    },
+    "u-51-dns-update-record-types": {
+      "recordedAt": "2026-12-04T18:29:35+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29712-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "가상 DNS 정책에서 레코드 유형 두 개의 포함 여부 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u51_update_types.py",
+        "u51_policy.txt",
+        "u51_invalid.txt"
+      ],
+      "sourceCodeSha256": "107a62e71a6c831bbff603c639d122746defdba5934f13c2495863cd095bac4c",
+      "runs": [
+        {
+          "label": "두 레코드 유형을 여섯 사례에서 비교",
+          "command": "python -I -B -X utf8 u51_update_types.py u51_policy.txt",
+          "recordedAt": "2026-12-04T18:29:35+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29712-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 DNS 정책에서 레코드 유형 두 개의 포함 여부 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "f00e3b272d09e502a783952e137e3b217fb4643ec84a2af83901e2f7f513b631",
+          "sourceFilesSha256": {
+            "u51_update_types.py": "f00e3b272d09e502a783952e137e3b217fb4643ec84a2af83901e2f7f513b631",
+            "u51_policy.txt": "21609d1602a46305cc4817167f5ed71b20f33481cf5ab4f7d74765ed0c63e6ea",
+            "u51_invalid.txt": "26565c63a91b7503322a6daad0105ec9d19c5906bfb12eda6005e2c0a29fc64d"
+          },
+          "exitCode": 0,
+          "stdout": "narrow rule A=listed TXT=outside\nwide rule A=listed TXT=listed\nstatic off A=closed TXT=closed\npublic open A=unrestricted TXT=unrestricted\npartial read-error A=unknown TXT=unknown\nabsent missing A=unknown TXT=unknown\n",
+          "stderr": ""
+        },
+        {
+          "label": "읽기 오류에 유형을 기입한 행",
+          "command": "python -I -B -X utf8 u51_update_types.py u51_invalid.txt",
+          "recordedAt": "2026-12-04T18:29:37+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29712-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 DNS 정책에서 레코드 유형 두 개의 포함 여부 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "f00e3b272d09e502a783952e137e3b217fb4643ec84a2af83901e2f7f513b631",
+          "sourceFilesSha256": {
+            "u51_update_types.py": "f00e3b272d09e502a783952e137e3b217fb4643ec84a2af83901e2f7f513b631",
+            "u51_policy.txt": "21609d1602a46305cc4817167f5ed71b20f33481cf5ab4f7d74765ed0c63e6ea",
+            "u51_invalid.txt": "26565c63a91b7503322a6daad0105ec9d19c5906bfb12eda6005e2c0a29fc64d"
+          },
+          "exitCode": 2,
+          "stdout": "rows-reported=0\n",
+          "stderr": "input error: line 2: inconsistent state and detail\n"
+        }
+      ]
     }
   }
 }

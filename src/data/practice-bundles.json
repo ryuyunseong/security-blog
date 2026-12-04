@@ -2811,6 +2811,53 @@
           "u50_zones.txt": "82ff7d9d69544a3edc6e584af91343e43420a12f5218127c0bfd1385aff7a102"
         }
       }
+    },
+    "u-51-dns-update-record-types": {
+      "files": [
+        {
+          "source": "u51_update_types.py",
+          "name": "u51_update_types.py"
+        },
+        {
+          "source": "u51_policy.txt",
+          "name": "u51_policy.txt"
+        },
+        {
+          "source": "u51_invalid.txt",
+          "name": "u51_invalid.txt"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리를 사용해요. PowerShell 또는 Bash에서 실행할 수 있고 DNS 서버나 관리자 권한은 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u51_update_types.py u51_policy.txt",
+          "exitCode": 0,
+          "expected": "narrow 행에서는 A=listed TXT=outside, wide 행에서는 두 유형 모두 listed예요. 여섯 행을 처리했어요."
+        },
+        {
+          "command": "python -I -B -X utf8 u51_update_types.py u51_invalid.txt",
+          "exitCode": 2,
+          "expected": "표준 출력은 rows-reported=0이고 표준 오류는 input error: line 2: inconsistent state and detail이에요."
+        }
+      ],
+      "notes": [
+        "서명 주체와 대상 이름이 같은 두 가상 허용 규칙을 비교해요. 프로그램은 입력 파일 하나를 읽고 설정과 파일을 수정하지 않아요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-51-dns-update-record-types.zip",
+        "bytes": 4684,
+        "sha256": "40076dea13d6d16bce803c16f26bd7b64cc2fecec5ac7c6ad2962851c1f4e043",
+        "members": {
+          "README.md": "414350d75b044f12d05c6473898966d87a1b1b8ebf1eb271933d4be7c7aa1e9e",
+          "u51_invalid.txt": "26565c63a91b7503322a6daad0105ec9d19c5906bfb12eda6005e2c0a29fc64d",
+          "u51_policy.txt": "21609d1602a46305cc4817167f5ed71b20f33481cf5ab4f7d74765ed0c63e6ea",
+          "u51_update_types.py": "f00e3b272d09e502a783952e137e3b217fb4643ec84a2af83901e2f7f513b631"
+        }
+      }
     }
   }
 }

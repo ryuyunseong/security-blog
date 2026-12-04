@@ -192,5 +192,9 @@
   "u-50-dns-zone-transfer-roster": {
     "scope": "가상 표식만 비교해요. 프로그램은 입력 파일을 읽으며 DNS 서비스와 통신하지 않아요.",
     "finding": "blue에서는 승인 대장에 없는 spare가 허용 목록에 있었고 승인된 west가 빠졌어요. gray와 lilac은 설정 자료가 없어 차이를 계산하지 않았어요."
+  },
+  "u-51-dns-update-record-types": {
+    "scope": "지정한 가상 정책 파일만 읽고 A와 TXT가 허용 범위에 들어가는지 비교해요.",
+    "finding": "동일한 주체와 이름에 narrow는 A만, wide는 A와 TXT를 모두 담았어요. 읽기 오류와 미수집은 유형별 범위를 정할 수 없었어요."
   }
 }
