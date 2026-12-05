@@ -1,0 +1,7 @@
+[birch]
+ActiveState = "active"
+UnitFileState = "disabled"
+
+[cedar]
+ActiveState = "inactive"
+UnitfileState = "enabled"

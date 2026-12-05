@@ -2858,6 +2858,53 @@
           "u51_update_types.py": "f00e3b272d09e502a783952e137e3b217fb4643ec84a2af83901e2f7f513b631"
         }
       }
+    },
+    "u-52-telnet-socket-state": {
+      "files": [
+        {
+          "source": "u52_socket_notes.py",
+          "name": "u52_socket_notes.py"
+        },
+        {
+          "source": "u52_socket_notes.toml",
+          "name": "u52_socket_notes.toml"
+        },
+        {
+          "source": "u52_typo.toml",
+          "name": "u52_typo.toml"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리 tomllib을 사용해요. PowerShell 또는 Bash에서 실행할 수 있고 systemd 설치나 관리자 권한은 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u52_socket_notes.py u52_socket_notes.toml",
+          "exitCode": 0,
+          "expected": "여섯 행이 나오고 elm 행에는 review=current,install-evidence가 표시돼요. 가상 자료에 적힌 두 속성을 해석한 결과예요."
+        },
+        {
+          "command": "python -I -B -X utf8 u52_socket_notes.py u52_typo.toml",
+          "exitCode": 2,
+          "expected": "표준 출력은 rows-reported=0이고 표준 오류는 input error: cedar: unexpected field예요. cedar의 필드 이름에 오타가 있어요."
+        }
+      ],
+      "notes": [
+        "대괄호 안의 이름은 모두 가상 사례예요. PowerShell의 $?는 성공 여부를 나타내요. 프로그램은 넘긴 파일 하나만 읽고 접속하거나 파일을 수정하지 않아요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-52-telnet-socket-state.zip",
+        "bytes": 5020,
+        "sha256": "cc4965212cff9ea04774f5748f6bc3bce0b70ffb68c76badbf0d265cc4dd0f3c",
+        "members": {
+          "README.md": "b5be27a2c978cb029e5e831f290092e0b87a3dbb2198d85ccd699956874879ac",
+          "u52_socket_notes.py": "661533187ae0aee12cc8d8ddfbe0a4d2adc41fe948ae51435cffbe9038c16343",
+          "u52_socket_notes.toml": "c9eddef3e0aa7764dbf0a05d47b204bc746e0825915efbf72d8736f995d1ec4c",
+          "u52_typo.toml": "83e6f6918197280c844c3b8d3a729a3fce41894ac4f8cf4003e5968285bacf39"
+        }
+      }
     }
   }
 }

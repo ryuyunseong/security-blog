@@ -1,0 +1,21 @@
+[birch]
+ActiveState = "active"
+UnitFileState = "disabled"
+
+[cedar]
+ActiveState = "inactive"
+UnitFileState = "enabled"
+
+[ash]
+ActiveState = "inactive"
+UnitFileState = "disabled"
+
+[elm]
+ActiveState = "active"
+UnitFileState = "read-error"
+
+[yew]
+
+[fir]
+ActiveState = "inactive"
+UnitFileState = "static"

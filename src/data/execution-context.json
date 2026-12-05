@@ -196,5 +196,9 @@
   "u-51-dns-update-record-types": {
     "scope": "지정한 가상 정책 파일만 읽고 A와 TXT가 허용 범위에 들어가는지 비교해요.",
     "finding": "동일한 주체와 이름에 narrow는 A만, wide는 A와 TXT를 모두 담았어요. 읽기 오류와 미수집은 유형별 범위를 정할 수 없었어요."
+  },
+  "u-52-telnet-socket-state": {
+    "scope": "Linux의 telnet.socket에서 얻었다고 가정한 가상 속성만 읽었어요. 네트워크 연결이나 서비스 변경은 수행하지 않아요.",
+    "finding": "birch는 시작 등록이 해제된 상태에서 현재 활성으로 기록됐어요. elm은 등록 상태 조회가 실패했지만 현재 활성이라는 단서가 남았어요."
   }
 }

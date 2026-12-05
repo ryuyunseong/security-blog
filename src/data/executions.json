@@ -3290,6 +3290,69 @@
           "stderr": "input error: line 2: inconsistent state and detail\n"
         }
       ]
+    },
+    "u-52-telnet-socket-state": {
+      "recordedAt": "2026-12-05T19:39:47.404563+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29712-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "가상 telnet.socket 기록에서 현재 상태와 유닛 파일 상태를 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u52_socket_notes.py",
+        "u52_socket_notes.toml",
+        "u52_typo.toml"
+      ],
+      "sourceCodeSha256": "e74cf7169ce5908c82466184be7277e8578b94b42a564d2ea80c71dc8faa3017",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u52_socket_notes.py u52_socket_notes.toml",
+          "label": "여섯 기록에서 상태별 검토 지점 읽기",
+          "recordedAt": "2026-12-05T19:39:47.404563+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29712-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 telnet.socket 기록에서 현재 상태와 유닛 파일 상태를 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "661533187ae0aee12cc8d8ddfbe0a4d2adc41fe948ae51435cffbe9038c16343",
+          "sourceFilesSha256": {
+            "u52_socket_notes.py": "661533187ae0aee12cc8d8ddfbe0a4d2adc41fe948ae51435cffbe9038c16343",
+            "u52_socket_notes.toml": "c9eddef3e0aa7764dbf0a05d47b204bc746e0825915efbf72d8736f995d1ec4c",
+            "u52_typo.toml": "83e6f6918197280c844c3b8d3a729a3fce41894ac4f8cf4003e5968285bacf39"
+          },
+          "exitCode": 0,
+          "stdout": "birch now=active install=disabled review=current\ncedar now=inactive install=enabled review=registration\nash now=inactive install=disabled review=-\nelm now=active install=read-error review=current,install-evidence\nyew now=missing install=missing review=now-evidence,install-evidence\nfir now=inactive install=static review=activation-path\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u52_socket_notes.py u52_typo.toml",
+          "label": "유닛 파일 상태의 필드 이름을 잘못 쓴 기록",
+          "recordedAt": "2026-12-05T19:39:51.210923+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29712-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 telnet.socket 기록에서 현재 상태와 유닛 파일 상태를 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "661533187ae0aee12cc8d8ddfbe0a4d2adc41fe948ae51435cffbe9038c16343",
+          "sourceFilesSha256": {
+            "u52_socket_notes.py": "661533187ae0aee12cc8d8ddfbe0a4d2adc41fe948ae51435cffbe9038c16343",
+            "u52_socket_notes.toml": "c9eddef3e0aa7764dbf0a05d47b204bc746e0825915efbf72d8736f995d1ec4c",
+            "u52_typo.toml": "83e6f6918197280c844c3b8d3a729a3fce41894ac4f8cf4003e5968285bacf39"
+          },
+          "exitCode": 2,
+          "stdout": "rows-reported=0\n",
+          "stderr": "input error: cedar: unexpected field\n"
+        }
+      ]
     }
   }
 }

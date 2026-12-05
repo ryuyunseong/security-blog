@@ -5105,5 +5105,70 @@
     },
     "note": "updater가 desk.example.의 A를 갱신할 수 있는 두 가상 정책에서 TXT가 목록에 들어 있는지 비교해요.",
     "caption": "비교할 이름은 desk.example. 하나이고 서명 주체는 두 정책 모두 updater예요. 칸의 ‘포함’은 해당 유형이 가상 허용 규칙에 들어 있다는 뜻이에요."
+  },
+  "u-52-telnet-socket-state": {
+    "kind": "compare",
+    "title": "telnet.socket의 현재 상태와 시작 등록이 엇갈린 두 사례",
+    "nodes": [
+      [
+        "birch",
+        "현재 활성",
+        "시작 등록 해제"
+      ],
+      [
+        "cedar",
+        "현재 비활성",
+        "시작 등록 유지"
+      ]
+    ],
+    "scene": {
+      "layout": "compare",
+      "panels": [
+        {
+          "type": "table",
+          "title": "birch",
+          "headers": [
+            "구분",
+            "기록값"
+          ],
+          "rows": [
+            [
+              "현재 상태",
+              "active (활성)"
+            ],
+            [
+              "시작 등록",
+              "disabled (해제)"
+            ]
+          ],
+          "selected": [
+            0
+          ]
+        },
+        {
+          "type": "table",
+          "title": "cedar",
+          "headers": [
+            "구분",
+            "기록값"
+          ],
+          "rows": [
+            [
+              "현재 상태",
+              "inactive (비활성)"
+            ],
+            [
+              "시작 등록",
+              "enabled (등록)"
+            ]
+          ],
+          "selected": [
+            1
+          ]
+        }
+      ]
+    },
+    "note": "birch는 시작 등록을 해제했지만 현재 활성이고, cedar는 현재 비활성이지만 시작 등록이 남아 있어요.",
+    "caption": "birch에서는 현재 활성인 소켓을, cedar에서는 나중에 소켓을 시작할 수 있는 등록 상태를 먼저 살펴봐요."
   }
 }
