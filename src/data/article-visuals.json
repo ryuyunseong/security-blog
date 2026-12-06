@@ -5170,5 +5170,75 @@
     },
     "note": "birch는 시작 등록을 해제했지만 현재 활성이고, cedar는 현재 비활성이지만 시작 등록이 남아 있어요.",
     "caption": "birch에서는 현재 활성인 소켓을, cedar에서는 나중에 소켓을 시작할 수 있는 등록 상태를 먼저 살펴봐요."
+  },
+  "u-53-ftp-greeting-text": {
+    "kind": "compare",
+    "title": "같은 220 응답에서 Ready. 뒤에 남는 정보",
+    "nodes": [
+      [
+        "plain",
+        "승인 문구 일치",
+        "Ready."
+      ],
+      [
+        "appended",
+        "추가 문구",
+        "PaperFTP 4.2"
+      ]
+    ],
+    "scene": {
+      "layout": "compare",
+      "panels": [
+        {
+          "type": "table",
+          "title": "plain",
+          "headers": [
+            "위치",
+            "받은 내용"
+          ],
+          "rows": [
+            [
+              "응답 코드",
+              "220"
+            ],
+            [
+              "승인 문구",
+              "Ready."
+            ],
+            [
+              "뒤에 붙은 글",
+              "없음"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "appended",
+          "headers": [
+            "위치",
+            "받은 내용"
+          ],
+          "rows": [
+            [
+              "응답 코드",
+              "220"
+            ],
+            [
+              "승인 문구",
+              "Ready."
+            ],
+            [
+              "뒤에 붙은 글",
+              "PaperFTP 4.2"
+            ]
+          ],
+          "selected": [
+            2
+          ]
+        }
+      ]
+    },
+    "note": "가상 응답 plain과 appended는 모두 220 Ready.로 시작해요. appended에만 제품 이름 PaperFTP와 버전 4.2가 이어져요.",
+    "caption": "220은 두 응답에 공통으로 들어가는 준비 상태 코드예요. 공개할 정보가 달라지는 곳은 인사말의 끝이에요."
   }
 }

@@ -1,0 +1,5 @@
+plain|observed|220 Ready.
+appended|observed|220 Ready. PaperFTP 4.2
+reworded|observed|220 Welcome.
+absent|missing|
+failed|read-error|

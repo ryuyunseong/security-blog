@@ -3353,6 +3353,69 @@
           "stderr": "input error: cedar: unexpected field\n"
         }
       ]
+    },
+    "u-53-ftp-greeting-text": {
+      "recordedAt": "2026-12-06T19:31:42.440937+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29716-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "오프라인 가상 FTP 인사말을 승인 문구와 대조",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u53_greeting.py",
+        "u53_greetings.txt",
+        "u53_conflict.txt"
+      ],
+      "sourceCodeSha256": "eabb194e8a0c7763ef69f201178167220c697bfbf15aa50acd2e960c3e12946b",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u53_greeting.py u53_greetings.txt",
+          "label": "가상 인사말 다섯 건 비교",
+          "recordedAt": "2026-12-06T19:31:42.440937+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "오프라인 가상 FTP 인사말을 승인 문구와 대조",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "14c0a9048f0950f43959c88082f7396b2c439ec0c3519ec5257911341f93e099",
+          "sourceFilesSha256": {
+            "u53_greeting.py": "14c0a9048f0950f43959c88082f7396b2c439ec0c3519ec5257911341f93e099",
+            "u53_greetings.txt": "8ffaf880350c3f901c61ff7ae906d744d75e7d65b860ed237eaadfff5ed88a2e",
+            "u53_conflict.txt": "23dd698d6e429e23c061ccca73dd9555356dde445445fe1df54a6b0f12f16830"
+          },
+          "exitCode": 0,
+          "stdout": "plain result=match\nappended result=extra-text\nreworded result=different\nabsent result=missing\nfailed result=read-error\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u53_greeting.py u53_conflict.txt",
+          "label": "조회 실패 기록에 문구가 함께 들어간 경우",
+          "recordedAt": "2026-12-06T19:31:44.667433+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "오프라인 가상 FTP 인사말을 승인 문구와 대조",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "14c0a9048f0950f43959c88082f7396b2c439ec0c3519ec5257911341f93e099",
+          "sourceFilesSha256": {
+            "u53_greeting.py": "14c0a9048f0950f43959c88082f7396b2c439ec0c3519ec5257911341f93e099",
+            "u53_greetings.txt": "8ffaf880350c3f901c61ff7ae906d744d75e7d65b860ed237eaadfff5ed88a2e",
+            "u53_conflict.txt": "23dd698d6e429e23c061ccca73dd9555356dde445445fe1df54a6b0f12f16830"
+          },
+          "exitCode": 2,
+          "stdout": "rows-reported=0\n",
+          "stderr": "input error: row 2: text without an observation\n"
+        }
+      ]
     }
   }
 }

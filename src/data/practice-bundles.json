@@ -2905,6 +2905,53 @@
           "u52_typo.toml": "83e6f6918197280c844c3b8d3a729a3fce41894ac4f8cf4003e5968285bacf39"
         }
       }
+    },
+    "u-53-ftp-greeting-text": {
+      "files": [
+        {
+          "source": "u53_greeting.py",
+          "name": "u53_greeting.py"
+        },
+        {
+          "source": "u53_greetings.txt",
+          "name": "u53_greetings.txt"
+        },
+        {
+          "source": "u53_conflict.txt",
+          "name": "u53_conflict.txt"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리를 사용해요. PowerShell 또는 Bash에서 실행할 수 있고 FTP 서버나 관리자 권한은 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u53_greeting.py u53_greetings.txt",
+          "exitCode": 0,
+          "expected": "다섯 사례의 결과가 나와요. appended result=extra-text는 승인 문구 끝에 공백과 추가 문구가 있었다는 뜻이에요."
+        },
+        {
+          "command": "python -I -B -X utf8 u53_greeting.py u53_conflict.txt",
+          "exitCode": 2,
+          "expected": "표준 출력에는 rows-reported=0이 나오고 표준 오류에는 input error: row 2: text without an observation이 나와요. 조회 실패 기록에 응답 문구가 남은 경우예요."
+        }
+      ],
+      "notes": [
+        "각 텍스트 파일의 한 줄은 사례 이름, 수집 상태, 응답 순서이며 처음 두 세로줄이 구분자예요. PowerShell의 $?는 명령의 성공 여부를 나타내요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-53-ftp-greeting-text.zip",
+        "bytes": 4797,
+        "sha256": "ced71b5e06bdde2a4293c4f1c568b420a1a673926c39d3d12aff015a04b55dbb",
+        "members": {
+          "README.md": "b94e38805a639def6e4a08315cb497f6b857a488a801f80a9a7b44c62e4ad1be",
+          "u53_conflict.txt": "23dd698d6e429e23c061ccca73dd9555356dde445445fe1df54a6b0f12f16830",
+          "u53_greeting.py": "14c0a9048f0950f43959c88082f7396b2c439ec0c3519ec5257911341f93e099",
+          "u53_greetings.txt": "8ffaf880350c3f901c61ff7ae906d744d75e7d65b860ed237eaadfff5ed88a2e"
+        }
+      }
     }
   }
 }
