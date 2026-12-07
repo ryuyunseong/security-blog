@@ -1,0 +1,3 @@
+node,standalone,inetd
+atlas,off,on
+birch,off,unknown

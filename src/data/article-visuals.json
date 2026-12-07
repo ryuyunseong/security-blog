@@ -5240,5 +5240,53 @@
     },
     "note": "가상 응답 plain과 appended는 모두 220 Ready.로 시작해요. appended에만 제품 이름 PaperFTP와 버전 4.2가 이어져요.",
     "caption": "220은 두 응답에 공통으로 들어가는 준비 상태 코드예요. 공개할 정보가 달라지는 곳은 인사말의 끝이에요."
+  },
+  "u-54-plaintext-ftp-entrypoints": {
+    "kind": "topology",
+    "title": "atlas에서 평문 FTP를 제공하는 두 경로",
+    "nodes": [
+      [
+        "독립 실행",
+        "standalone",
+        "off"
+      ],
+      [
+        "요청 시 실행",
+        "inetd",
+        "on"
+      ],
+      [
+        "atlas",
+        "평문 FTP",
+        "가상 기록"
+      ]
+    ],
+    "scene": {
+      "layout": "parallel",
+      "panels": [
+        {
+          "type": "attachments",
+          "title": "평문 FTP 실행 경로",
+          "source": [
+            "atlas",
+            "host"
+          ],
+          "targets": [
+            [
+              "standalone",
+              "process",
+              "off · 독립 실행"
+            ],
+            [
+              "inetd",
+              "process",
+              "on · 요청 시 실행"
+            ]
+          ]
+        }
+      ]
+    },
+    "note": "가상 호스트 atlas에 독립 실행과 요청 시 실행 경로가 따로 연결돼 있어요. 독립 실행은 off이고 inetd는 on이에요.",
+    "caption": "접속 요청이 오면 atlas에서 FTP 서버를 실행할 수 있는 쪽은 inetd예요."
   }
 }

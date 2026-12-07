@@ -2952,6 +2952,53 @@
           "u53_greetings.txt": "8ffaf880350c3f901c61ff7ae906d744d75e7d65b860ed237eaadfff5ed88a2e"
         }
       }
+    },
+    "u-54-plaintext-ftp-entrypoints": {
+      "files": [
+        {
+          "source": "u54_routes.py",
+          "name": "u54_routes.py"
+        },
+        {
+          "source": "u54_routes.txt",
+          "name": "u54_routes.txt"
+        },
+        {
+          "source": "u54_invalid.txt",
+          "name": "u54_invalid.txt"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리만 사용해요. PowerShell 또는 Bash에서 실행할 수 있어요. 관리자 권한과 FTP 서버는 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u54_routes.py u54_routes.txt",
+          "exitCode": 0,
+          "expected": "가상 자료 네 행을 읽어 결과를 출력해요. cove는 on=inetd와 pending=standalone:read-error가 함께 표시되고 dune은 incomplete로 남아요."
+        },
+        {
+          "command": "python -I -B -X utf8 u54_routes.py u54_invalid.txt",
+          "exitCode": 2,
+          "expected": "표준 출력은 rows-reported=0이고 표준 오류는 input error: line 3: unsupported state for inetd예요. 세 번째 줄의 unknown이 허용 목록에 없어요."
+        }
+      ],
+      "notes": [
+        "PowerShell의 $?는 성공 여부예요. 두 번째 줄에 표시되는 숫자가 Python의 종료 코드예요. 가상 입력 파일만 읽고 접속하거나 설정을 바꾸지는 않아요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-54-plaintext-ftp-entrypoints.zip",
+        "bytes": 4906,
+        "sha256": "ba6575249d247ee5ad89c58ba8102d389dc2340cb57f8e7cfff9234e397905d9",
+        "members": {
+          "README.md": "82ef232288b7851714f570bd81bdc28795720ddf65e3a4b63688a695439e7a8f",
+          "u54_invalid.txt": "5f94e7df8c1037941f672a4f171c1c6980f2d041621432d71e31b789fce2f9a7",
+          "u54_routes.py": "5ad48b95a6aeb9f64fe0497f1f12ceb096b3aee66d26af3d64e3418abb8c3cd6",
+          "u54_routes.txt": "f71c780e9fdbe5ebfec1b38db4ac9cb40e46c2de26ee1955a795c27ffe35c722"
+        }
+      }
     }
   }
 }

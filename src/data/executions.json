@@ -3416,6 +3416,69 @@
           "stderr": "input error: row 2: text without an observation\n"
         }
       ]
+    },
+    "u-54-plaintext-ftp-entrypoints": {
+      "recordedAt": "2026-12-07T18:35:45.756541+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29716-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "가상 평문 FTP 실행 경로 두 곳의 점검 기록만 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u54_routes.py",
+        "u54_routes.txt",
+        "u54_invalid.txt"
+      ],
+      "sourceCodeSha256": "aa2f054e57cbab92353a6f67793b97acc0b4721df8986799d83d797236d376fb",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u54_routes.py u54_routes.txt",
+          "label": "두 실행 경로의 가상 기록 네 건",
+          "recordedAt": "2026-12-07T18:35:45.756541+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 평문 FTP 실행 경로 두 곳의 점검 기록만 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "5ad48b95a6aeb9f64fe0497f1f12ceb096b3aee66d26af3d64e3418abb8c3cd6",
+          "sourceFilesSha256": {
+            "u54_routes.py": "5ad48b95a6aeb9f64fe0497f1f12ceb096b3aee66d26af3d64e3418abb8c3cd6",
+            "u54_routes.txt": "f71c780e9fdbe5ebfec1b38db4ac9cb40e46c2de26ee1955a795c27ffe35c722",
+            "u54_invalid.txt": "5f94e7df8c1037941f672a4f171c1c6980f2d041621432d71e31b789fce2f9a7"
+          },
+          "exitCode": 0,
+          "stdout": "atlas result=active-found on=inetd pending=-\nbirch result=both-off on=- pending=-\ncove result=active-found on=inetd pending=standalone:read-error\ndune result=incomplete on=- pending=inetd:missing\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u54_routes.py u54_invalid.txt",
+          "label": "허용하지 않은 상태 표기",
+          "recordedAt": "2026-12-07T18:35:47.403620+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 평문 FTP 실행 경로 두 곳의 점검 기록만 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "5ad48b95a6aeb9f64fe0497f1f12ceb096b3aee66d26af3d64e3418abb8c3cd6",
+          "sourceFilesSha256": {
+            "u54_routes.py": "5ad48b95a6aeb9f64fe0497f1f12ceb096b3aee66d26af3d64e3418abb8c3cd6",
+            "u54_routes.txt": "f71c780e9fdbe5ebfec1b38db4ac9cb40e46c2de26ee1955a795c27ffe35c722",
+            "u54_invalid.txt": "5f94e7df8c1037941f672a4f171c1c6980f2d041621432d71e31b789fce2f9a7"
+          },
+          "exitCode": 2,
+          "stdout": "rows-reported=0\n",
+          "stderr": "input error: line 3: unsupported state for inetd\n"
+        }
+      ]
     }
   }
 }
