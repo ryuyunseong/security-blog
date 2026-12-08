@@ -1,0 +1,17 @@
+[
+  {
+    "sample": "false-path",
+    "state": "collected",
+    "rows": [
+      "ftp:x:134:65534::/srv/ftp:/bin/false"
+    ]
+  },
+  {
+    "sample": "repeated",
+    "state": "collected",
+    "rows": [
+      "ftp:x:134:65534::/srv/ftp:/bin/sh",
+      "ftp:x:134:65534::/srv/ftp:/bin/false"
+    ]
+  }
+]

@@ -208,5 +208,9 @@
   "u-54-plaintext-ftp-entrypoints": {
     "scope": "가상 호스트별로 미리 적어 둔 독립 실행과 inetd 실행 상태만 읽었어요. 실제 네트워크와 서비스에는 접근하지 않아요.",
     "finding": "atlas와 cove는 inetd 경로가 활성으로 나왔어요. dune은 inetd 자료가 빠져 있어 두 경로가 모두 꺼졌는지 알 수 없어요."
+  },
+  "u-55-ftp-account-login-shell": {
+    "scope": "JSON에 담긴 가상 계정 행과 수집 상태만 읽었어요. 실제 계정 파일, 경로의 실행 파일, FTP 서비스에는 접근하지 않아요.",
+    "finding": "guide의 ftp 행은 가이드 예시 경로와 일치했어요. near-name에는 ftp 행이 없고, repeated에서는 행이 겹쳐 결과를 내보내지 않았어요."
   }
 }

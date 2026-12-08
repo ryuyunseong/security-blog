@@ -5288,5 +5288,70 @@
     },
     "note": "가상 호스트 atlas에 독립 실행과 요청 시 실행 경로가 따로 연결돼 있어요. 독립 실행은 off이고 inetd는 on이에요.",
     "caption": "접속 요청이 오면 atlas에서 FTP 서버를 실행할 수 있는 쪽은 inetd예요."
+  },
+  "u-55-ftp-account-login-shell": {
+    "kind": "compare",
+    "title": "guide에서 ftp 행을 고르고 일곱 번째 필드를 읽는 과정",
+    "nodes": [
+      [
+        "guide의 계정 행",
+        "이름으로 선택",
+        "일곱 번째 필드 읽기"
+      ],
+      [
+        "nologin 경로 대조",
+        "판단 기준표",
+        "가이드의 계정 행 예시"
+      ]
+    ],
+    "scene": {
+      "layout": "sequence",
+      "panels": [
+        {
+          "type": "table",
+          "title": "guide의 계정 행",
+          "headers": [
+            "계정 이름",
+            "로그인 셸"
+          ],
+          "rows": [
+            [
+              "mirrorftp",
+              "/bin/sh"
+            ],
+            [
+              "ftp",
+              "/usr/sbin/nologin"
+            ]
+          ],
+          "selected": [
+            1
+          ]
+        },
+        {
+          "type": "table",
+          "title": "nologin 경로 대조",
+          "headers": [
+            "출처",
+            "경로"
+          ],
+          "rows": [
+            [
+              "판단 기준표",
+              "/sbin/nologin"
+            ],
+            [
+              "계정 행 예시",
+              "/usr/sbin/nologin"
+            ]
+          ],
+          "selected": [
+            1
+          ]
+        }
+      ]
+    },
+    "note": "가상 계정 자료의 mirrorftp와 ftp 중 ftp 행을 골라 /usr/sbin/nologin을 읽어요. 이 경로는 가이드 예시와 같고 판단 기준표의 /sbin/nologin과는 달라요.",
+    "caption": "중간의 다섯 필드는 생략했어요. 첫 칸에서 행을 고른 다음 마지막 칸에서 경로를 읽어요."
   }
 }

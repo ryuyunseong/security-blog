@@ -1,0 +1,48 @@
+[
+  {
+    "sample": "guide",
+    "state": "collected",
+    "rows": [
+      "mirrorftp:x:410:410::/srv/other:/bin/sh",
+      "ftp:x:134:65534::/srv/ftp:/usr/sbin/nologin"
+    ]
+  },
+  {
+    "sample": "false-path",
+    "state": "collected",
+    "rows": [
+      "ftp:x:134:65534::/srv/ftp:/bin/false"
+    ]
+  },
+  {
+    "sample": "deny-path",
+    "state": "collected",
+    "rows": [
+      "ftp:x:134:65534::/srv/ftp:/sbin/nologin"
+    ]
+  },
+  {
+    "sample": "shell",
+    "state": "collected",
+    "rows": [
+      "ftp:x:134:65534::/srv/ftp:/bin/sh"
+    ]
+  },
+  {
+    "sample": "near-name",
+    "state": "collected",
+    "rows": [
+      "mirrorftp:x:410:410::/srv/other:/bin/sh"
+    ]
+  },
+  {
+    "sample": "unread",
+    "state": "read-error",
+    "rows": []
+  },
+  {
+    "sample": "no-file",
+    "state": "missing",
+    "rows": []
+  }
+]

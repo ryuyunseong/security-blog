@@ -3479,6 +3479,69 @@
           "stderr": "input error: line 3: unsupported state for inetd\n"
         }
       ]
+    },
+    "u-55-ftp-account-login-shell": {
+      "recordedAt": "2026-12-08T18:31:52.836526+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29716-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "가상 계정 레코드에서 ftp 행의 일곱 번째 필드를 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u55_shell_field.py",
+        "u55_samples.json",
+        "u55_duplicate.json"
+      ],
+      "sourceCodeSha256": "d8ea64c05219b99b54a4fce729ae1d5acae7641aa9bc94a973d55fdd3c8d4a59",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u55_shell_field.py u55_samples.json",
+          "label": "계정 행과 수집 상태 일곱 사례",
+          "recordedAt": "2026-12-08T18:31:52.836526+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 계정 레코드에서 ftp 행의 일곱 번째 필드를 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "ccd8e6aa51c25808a297937be98e5826bc6e68426082b1f5d0802b12215e1afe",
+          "sourceFilesSha256": {
+            "u55_shell_field.py": "ccd8e6aa51c25808a297937be98e5826bc6e68426082b1f5d0802b12215e1afe",
+            "u55_samples.json": "5fb1a0bd8f61570a434b1acca33116779b2faac1e7a4e97accf324fcb0099565",
+            "u55_duplicate.json": "992e90b0982f8e468aa7f48f9217b2bda87469f472e2a16bcc21826730aed122"
+          },
+          "exitCode": 0,
+          "stdout": "guide evidence=example-path\nfalse-path evidence=criteria-path\ndeny-path evidence=criteria-path\nshell evidence=review-shell\nnear-name evidence=no-ftp-row\nunread evidence=read-error\nno-file evidence=missing\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u55_shell_field.py u55_duplicate.json",
+          "label": "같은 ftp 이름을 두 번 넣은 입력",
+          "recordedAt": "2026-12-08T18:31:54.533546+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 계정 레코드에서 ftp 행의 일곱 번째 필드를 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "ccd8e6aa51c25808a297937be98e5826bc6e68426082b1f5d0802b12215e1afe",
+          "sourceFilesSha256": {
+            "u55_shell_field.py": "ccd8e6aa51c25808a297937be98e5826bc6e68426082b1f5d0802b12215e1afe",
+            "u55_samples.json": "5fb1a0bd8f61570a434b1acca33116779b2faac1e7a4e97accf324fcb0099565",
+            "u55_duplicate.json": "992e90b0982f8e468aa7f48f9217b2bda87469f472e2a16bcc21826730aed122"
+          },
+          "exitCode": 2,
+          "stdout": "samples-reported=0\n",
+          "stderr": "input error: repeated: multiple ftp entries\n"
+        }
+      ]
     }
   }
 }

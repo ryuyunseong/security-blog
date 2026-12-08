@@ -2999,6 +2999,53 @@
           "u54_routes.txt": "f71c780e9fdbe5ebfec1b38db4ac9cb40e46c2de26ee1955a795c27ffe35c722"
         }
       }
+    },
+    "u-55-ftp-account-login-shell": {
+      "files": [
+        {
+          "source": "u55_shell_field.py",
+          "name": "u55_shell_field.py"
+        },
+        {
+          "source": "u55_samples.json",
+          "name": "u55_samples.json"
+        },
+        {
+          "source": "u55_duplicate.json",
+          "name": "u55_duplicate.json"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리를 사용해요. PowerShell 또는 Bash에서 실행하고, ZIP을 풀어 세 파일을 같은 폴더에 두세요. 관리자 권한이나 FTP 서버는 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u55_shell_field.py u55_samples.json",
+          "exitCode": 0,
+          "expected": "가상 입력 일곱 건의 결과가 나와요. guide는 example-path, near-name은 no-ftp-row이며 unread와 no-file에는 자료 상태가 표시돼요."
+        },
+        {
+          "command": "python -I -B -X utf8 u55_shell_field.py u55_duplicate.json",
+          "exitCode": 2,
+          "expected": "표준 출력은 samples-reported=0이고 표준 오류는 input error: repeated: multiple ftp entries예요. repeated의 ftp 행 두 개를 점검해요."
+        }
+      ],
+      "notes": [
+        "PowerShell에서 $?는 성공 여부예요. 숫자 종료 코드는 각 단계의 두 번째 명령으로 확인해요. 준비된 JSON 파일만 읽으며 계정을 바꾸거나 셸을 실행하지 않아요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-55-ftp-account-login-shell.zip",
+        "bytes": 6198,
+        "sha256": "cd09dd2118c4505bb43c5794c5fdb7e640140c6f3194bdb222de728e1af7cb1b",
+        "members": {
+          "README.md": "bbf9b2c48659a002c1467e5fef575b03538bafb48fe4e8c1efb76e8e67e9de61",
+          "u55_duplicate.json": "992e90b0982f8e468aa7f48f9217b2bda87469f472e2a16bcc21826730aed122",
+          "u55_samples.json": "5fb1a0bd8f61570a434b1acca33116779b2faac1e7a4e97accf324fcb0099565",
+          "u55_shell_field.py": "ccd8e6aa51c25808a297937be98e5826bc6e68426082b1f5d0802b12215e1afe"
+        }
+      }
     }
   }
 }
