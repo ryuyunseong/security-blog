@@ -3046,6 +3046,53 @@
           "u55_shell_field.py": "ccd8e6aa51c25808a297937be98e5826bc6e68426082b1f5d0802b12215e1afe"
         }
       }
+    },
+    "u-56-ftp-source-host-lists": {
+      "files": [
+        {
+          "source": "u56_host_lists.py",
+          "name": "u56_host_lists.py"
+        },
+        {
+          "source": "u56_records.toml",
+          "name": "u56_records.toml"
+        },
+        {
+          "source": "u56_range.toml",
+          "name": "u56_range.toml"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리만 사용해요. PowerShell 또는 Bash에서 ZIP을 푼 뒤 세 파일이 함께 있는 폴더에서 실행해요. 관리자 권한이나 FTP 서버는 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u56_host_lists.py u56_records.toml",
+          "exitCode": 0,
+          "expected": "다섯 사례를 읽어요. drift 결과는 extra=192.0.2.90 missing=192.0.2.14이며 출발지 자료를 얻지 못한 두 사례는 상태만 출력해요."
+        },
+        {
+          "command": "python -I -B -X utf8 u56_host_lists.py u56_range.toml",
+          "exitCode": 2,
+          "expected": "표준 출력은 records-reported=0이고 표준 오류는 input error: range: expected one IPv4 address per entry예요. 네트워크 범위는 개별 주소 입력으로 처리할 수 없어요."
+        }
+      ],
+      "notes": [
+        "PowerShell에서는 $?가 성공 여부를 보여 줘요. 두 번째 줄에서 숫자 종료 코드를 읽어요. 가상 TOML 파일만 읽고 주소로 접속하지 않아요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-56-ftp-source-host-lists.zip",
+        "bytes": 5636,
+        "sha256": "2ab90917e3468513d16d928d2379f7e06d897561b97529a1292fbd574fc7f732",
+        "members": {
+          "README.md": "51312ca44a2e33f6a6cff6c8807524a9e12d9a2f19974f0e3dcd510c89f3521f",
+          "u56_host_lists.py": "29acc8338f2545d51731f8621f9f3b234eb1ac03032ec63a066ea746db556c64",
+          "u56_range.toml": "c3d4b9db3ee35819c164192bbf205b97d1e58adfa01250a013eae917203d200a",
+          "u56_records.toml": "199456befa96c9edda950265b7d42058703902bb2a85ee505014cf921015b39f"
+        }
+      }
     }
   }
 }

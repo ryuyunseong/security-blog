@@ -3542,6 +3542,69 @@
           "stderr": "input error: repeated: multiple ftp entries\n"
         }
       ]
+    },
+    "u-56-ftp-source-host-lists": {
+      "recordedAt": "2026-12-09T18:37:00.419435+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29716-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "문서용 IPv4 주소를 담은 가상 목록 두 벌의 차이 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u56_host_lists.py",
+        "u56_records.toml",
+        "u56_range.toml"
+      ],
+      "sourceCodeSha256": "a085473f4b12ef3d930cdc95fe9ec8101348ad3a26834eac2e26d5e1065e8eba",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u56_host_lists.py u56_records.toml",
+          "label": "수집 상태와 허용 주소 목록 다섯 사례",
+          "recordedAt": "2026-12-09T18:37:00.419435+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "문서용 IPv4 주소를 담은 가상 목록 두 벌의 차이 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "29acc8338f2545d51731f8621f9f3b234eb1ac03032ec63a066ea746db556c64",
+          "sourceFilesSha256": {
+            "u56_host_lists.py": "29acc8338f2545d51731f8621f9f3b234eb1ac03032ec63a066ea746db556c64",
+            "u56_records.toml": "199456befa96c9edda950265b7d42058703902bb2a85ee505014cf921015b39f",
+            "u56_range.toml": "c3d4b9db3ee35819c164192bbf205b97d1e58adfa01250a013eae917203d200a"
+          },
+          "exitCode": 0,
+          "stdout": "match extra=- missing=-\ndrift extra=192.0.2.90 missing=192.0.2.14\nempty extra=- missing=192.0.2.14,192.0.2.28\naccount-only state=not-collected\nunread state=read-error\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u56_host_lists.py u56_range.toml",
+          "label": "개별 주소 자리의 네트워크 범위",
+          "recordedAt": "2026-12-09T18:37:02.171071+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "문서용 IPv4 주소를 담은 가상 목록 두 벌의 차이 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "29acc8338f2545d51731f8621f9f3b234eb1ac03032ec63a066ea746db556c64",
+          "sourceFilesSha256": {
+            "u56_host_lists.py": "29acc8338f2545d51731f8621f9f3b234eb1ac03032ec63a066ea746db556c64",
+            "u56_records.toml": "199456befa96c9edda950265b7d42058703902bb2a85ee505014cf921015b39f",
+            "u56_range.toml": "c3d4b9db3ee35819c164192bbf205b97d1e58adfa01250a013eae917203d200a"
+          },
+          "exitCode": 2,
+          "stdout": "records-reported=0\n",
+          "stderr": "input error: range: expected one IPv4 address per entry\n"
+        }
+      ]
     }
   }
 }

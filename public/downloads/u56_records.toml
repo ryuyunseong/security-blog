@@ -1,0 +1,19 @@
+approved = ["192.0.2.14", "192.0.2.28"]
+
+[record.match]
+state = "collected"
+allowed = ["192.0.2.28", "192.0.2.14"]
+
+[record.drift]
+state = "collected"
+allowed = ["192.0.2.28", "192.0.2.90"]
+
+[record.empty]
+state = "collected"
+allowed = []
+
+[record.account-only]
+state = "not-collected"
+
+[record.unread]
+state = "read-error"
