@@ -5418,5 +5418,70 @@
     },
     "note": "drift에서 192.0.2.28은 승인 목록과 허용 기록에 함께 있어요. 192.0.2.14는 승인 목록에만, 192.0.2.90은 허용 기록에만 있어요.",
     "caption": "누락과 추가는 승인 목록을 기준으로 붙인 표시예요. 같은 주소는 목록에 적힌 순서가 달라도 한 호스트로 비교해요."
+  },
+  "u-57-ftp-root-account-list": {
+    "kind": "compare",
+    "title": "두 가상 차단 목록에서 root 행 찾기",
+    "nodes": [
+      [
+        "commented",
+        "#root",
+        "rootops"
+      ],
+      [
+        "listed",
+        "root",
+        "rootops"
+      ]
+    ],
+    "scene": {
+      "layout": "compare",
+      "panels": [
+        {
+          "type": "table",
+          "title": "commented",
+          "headers": [
+            "행 내용",
+            "해석"
+          ],
+          "rows": [
+            [
+              "#root",
+              "주석"
+            ],
+            [
+              "rootops",
+              "다른 계정"
+            ]
+          ],
+          "selected": [
+            0
+          ]
+        },
+        {
+          "type": "table",
+          "title": "listed",
+          "headers": [
+            "행 내용",
+            "해석"
+          ],
+          "rows": [
+            [
+              "root",
+              "root 계정"
+            ],
+            [
+              "rootops",
+              "다른 계정"
+            ]
+          ],
+          "selected": [
+            0
+          ]
+        }
+      ]
+    },
+    "note": "commented의 첫 줄 #root는 주석이에요. listed의 첫 줄 root는 계정 이름이고, 두 목록의 둘째 줄 rootops는 별도 계정이에요.",
+    "caption": "실습의 행 번호는 주석을 포함한 원래 위치에서 세요. 그래서 listed에서 찾은 root는 1행이에요."
   }
 }

@@ -1,0 +1,3 @@
+[case.invalid]
+state = "collected"
+lines = ["rootops", 7]

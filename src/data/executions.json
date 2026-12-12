@@ -3605,6 +3605,69 @@
           "stderr": "input error: range: expected one IPv4 address per entry\n"
         }
       ]
+    },
+    "u-57-ftp-root-account-list": {
+      "recordedAt": "2026-12-11T18:42:32.465516+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29716-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "가상 계정 목록에서 주석과 root 행 위치 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u57_root_lines.py",
+        "u57_lists.toml",
+        "u57_invalid.toml"
+      ],
+      "sourceCodeSha256": "68d339df9afc979cad31bafdd490756b894f41927dac7a0c4b130d6e0217eb0a",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u57_root_lines.py u57_lists.toml",
+          "label": "가상 차단 목록의 root 행과 수집 상태",
+          "recordedAt": "2026-12-11T18:42:32.465516+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 계정 목록에서 주석과 root 행 위치 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "3a18f32cb258ccb7bdf39baa82347622a37a47433a90789ba5ae568558c1a830",
+          "sourceFilesSha256": {
+            "u57_root_lines.py": "3a18f32cb258ccb7bdf39baa82347622a37a47433a90789ba5ae568558c1a830",
+            "u57_lists.toml": "5a06e978e29c14aeec9cad424a7e058b70b377273640bc09405bd6d7e70e3825",
+            "u57_invalid.toml": "f523ef3c05d6a2d759aa195dd52bef5a7a8b772a69eafb5978d16ddf82dc3de1"
+          },
+          "exitCode": 0,
+          "stdout": "commented root-lines=-\nlisted root-lines=1\nempty root-lines=-\nunread state=read-error\nmissing state=not-collected\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u57_root_lines.py u57_invalid.toml",
+          "label": "숫자가 섞인 입력 행",
+          "recordedAt": "2026-12-11T18:42:34.347322+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 계정 목록에서 주석과 root 행 위치 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "3a18f32cb258ccb7bdf39baa82347622a37a47433a90789ba5ae568558c1a830",
+          "sourceFilesSha256": {
+            "u57_root_lines.py": "3a18f32cb258ccb7bdf39baa82347622a37a47433a90789ba5ae568558c1a830",
+            "u57_lists.toml": "5a06e978e29c14aeec9cad424a7e058b70b377273640bc09405bd6d7e70e3825",
+            "u57_invalid.toml": "f523ef3c05d6a2d759aa195dd52bef5a7a8b772a69eafb5978d16ddf82dc3de1"
+          },
+          "exitCode": 2,
+          "stdout": "cases-reported=0\n",
+          "stderr": "input error: invalid: expected one text line at position 2\n"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,17 @@
+[case.commented]
+state = "collected"
+lines = ["#root", "rootops"]
+
+[case.listed]
+state = "collected"
+lines = ["root", "rootops"]
+
+[case.empty]
+state = "collected"
+lines = []
+
+[case.unread]
+state = "read-error"
+
+[case.missing]
+state = "not-collected"

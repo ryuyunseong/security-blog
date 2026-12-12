@@ -3093,6 +3093,53 @@
           "u56_records.toml": "199456befa96c9edda950265b7d42058703902bb2a85ee505014cf921015b39f"
         }
       }
+    },
+    "u-57-ftp-root-account-list": {
+      "files": [
+        {
+          "source": "u57_root_lines.py",
+          "name": "u57_root_lines.py"
+        },
+        {
+          "source": "u57_lists.toml",
+          "name": "u57_lists.toml"
+        },
+        {
+          "source": "u57_invalid.toml",
+          "name": "u57_invalid.toml"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리만 사용해요. PowerShell 또는 Bash에서 ZIP을 푼 뒤 세 파일이 함께 있는 폴더에서 실행해요. 관리자 권한이나 FTP 서버는 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u57_root_lines.py u57_lists.toml",
+          "exitCode": 0,
+          "expected": "정상 입력의 다섯 사례 중 listed는 root-lines=1로 표시돼요. commented와 empty에는 root 행이 없고, unread와 missing에는 수집 상태가 나와요."
+        },
+        {
+          "command": "python -I -B -X utf8 u57_root_lines.py u57_invalid.toml",
+          "exitCode": 2,
+          "expected": "표준 출력의 cases-reported=0은 내보낸 사례가 없다는 뜻이에요. 표준 오류는 input error: invalid: expected one text line at position 2로, 두 번째 원소에 문자열이 필요하다는 뜻이에요."
+        }
+      ],
+      "notes": [
+        "PowerShell에서는 $?가 성공 여부를 보여 줘요. 두 번째 줄에서 숫자 종료 코드를 읽어요. TOML 배열만 읽고 실제 FTP 서버에는 접속하지 않아요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-57-ftp-root-account-list.zip",
+        "bytes": 5173,
+        "sha256": "0cb832059a54badf417c2ae1990c00124d58d790d301806183cfbce4169d02cd",
+        "members": {
+          "README.md": "25f4265508cc73ae36f17997501ebee3802be281124d9073784391a024c10674",
+          "u57_invalid.toml": "f523ef3c05d6a2d759aa195dd52bef5a7a8b772a69eafb5978d16ddf82dc3de1",
+          "u57_lists.toml": "5a06e978e29c14aeec9cad424a7e058b70b377273640bc09405bd6d7e70e3825",
+          "u57_root_lines.py": "3a18f32cb258ccb7bdf39baa82347622a37a47433a90789ba5ae568558c1a830"
+        }
+      }
     }
   }
 }
