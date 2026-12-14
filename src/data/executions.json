@@ -3668,6 +3668,69 @@
           "stderr": "input error: invalid: expected one text line at position 2\n"
         }
       ]
+    },
+    "u-58-snmp-service-state": {
+      "recordedAt": "2026-12-13T18:29:52.314732+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29716-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "가상 CSV의 SNMP 실행 상태와 시작 설정 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u58_service_state.py",
+        "u58_states.csv",
+        "u58_swapped.csv"
+      ],
+      "sourceCodeSha256": "fd54bfed75be1ece1925b62f2f048bc6733ca12c5dbc07e2cbf303b63e63c543",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u58_service_state.py u58_states.csv",
+          "label": "가상 서비스 상태 다섯 건",
+          "recordedAt": "2026-12-13T18:29:52.314732+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 CSV의 SNMP 실행 상태와 시작 설정 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "241789c42c24d1f771612e4d687b3c4de0f5cc07ed82942246e557d6edbd99a1",
+          "sourceFilesSha256": {
+            "u58_service_state.py": "241789c42c24d1f771612e4d687b3c4de0f5cc07ed82942246e557d6edbd99a1",
+            "u58_states.csv": "3f0fbde093b5351cc0e3b0a42e583ef680f99d4ad1faef4eb7bda9d2248a58cd",
+            "u58_swapped.csv": "c26e9a00fbdbbf28faf6e5fdc348bdcd1635f698dccce2fcc73745fee82f53dd"
+          },
+          "exitCode": 0,
+          "stdout": "stopped notes=enabled\nmanual notes=running\nquiet notes=none\npartial notes=retry-runtime\nno-record notes=collect-runtime,collect-startup\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u58_service_state.py u58_swapped.csv",
+          "label": "실행 상태와 시작 설정이 뒤바뀐 입력",
+          "recordedAt": "2026-12-13T18:29:53.996487+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 CSV의 SNMP 실행 상태와 시작 설정 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "241789c42c24d1f771612e4d687b3c4de0f5cc07ed82942246e557d6edbd99a1",
+          "sourceFilesSha256": {
+            "u58_service_state.py": "241789c42c24d1f771612e4d687b3c4de0f5cc07ed82942246e557d6edbd99a1",
+            "u58_states.csv": "3f0fbde093b5351cc0e3b0a42e583ef680f99d4ad1faef4eb7bda9d2248a58cd",
+            "u58_swapped.csv": "c26e9a00fbdbbf28faf6e5fdc348bdcd1635f698dccce2fcc73745fee82f53dd"
+          },
+          "exitCode": 2,
+          "stdout": "records-reported=0\n",
+          "stderr": "input error: record 2: unknown state\n"
+        }
+      ]
     }
   }
 }

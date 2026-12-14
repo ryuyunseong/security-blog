@@ -1,0 +1,6 @@
+case,runtime,startup
+stopped,inactive,enabled
+manual,active,disabled
+quiet,inactive,disabled
+partial,error,disabled
+no-record,missing,missing

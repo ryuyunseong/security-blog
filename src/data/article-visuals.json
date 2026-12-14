@@ -5483,5 +5483,70 @@
     },
     "note": "commented의 첫 줄 #root는 주석이에요. listed의 첫 줄 root는 계정 이름이고, 두 목록의 둘째 줄 rootops는 별도 계정이에요.",
     "caption": "실습의 행 번호는 주석을 포함한 원래 위치에서 세요. 그래서 listed에서 찾은 root는 1행이에요."
+  },
+  "u-58-snmp-service-state": {
+    "kind": "compare",
+    "title": "snmpd의 현재 상태와 시작 설정",
+    "nodes": [
+      [
+        "stopped",
+        "inactive",
+        "enabled"
+      ],
+      [
+        "manual",
+        "active",
+        "disabled"
+      ]
+    ],
+    "scene": {
+      "layout": "compare",
+      "panels": [
+        {
+          "type": "table",
+          "title": "stopped",
+          "headers": [
+            "구분",
+            "가상 기록"
+          ],
+          "rows": [
+            [
+              "실행 상태",
+              "inactive"
+            ],
+            [
+              "시작 설정",
+              "enabled"
+            ]
+          ],
+          "selected": [
+            1
+          ]
+        },
+        {
+          "type": "table",
+          "title": "manual",
+          "headers": [
+            "구분",
+            "가상 기록"
+          ],
+          "rows": [
+            [
+              "실행 상태",
+              "active"
+            ],
+            [
+              "시작 설정",
+              "disabled"
+            ]
+          ],
+          "selected": [
+            0
+          ]
+        }
+      ]
+    },
+    "note": "가상 기록 stopped에서는 실행 상태가 inactive이고 시작 설정은 enabled예요. manual에서는 실행 상태가 active이고 시작 설정은 disabled예요.",
+    "caption": "두 사례는 각각 한 시점의 기록이에요. 강조한 칸은 실습 출력에 메모가 남는 값이에요."
   }
 }

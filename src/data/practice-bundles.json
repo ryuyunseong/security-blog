@@ -3140,6 +3140,53 @@
           "u57_root_lines.py": "3a18f32cb258ccb7bdf39baa82347622a37a47433a90789ba5ae568558c1a830"
         }
       }
+    },
+    "u-58-snmp-service-state": {
+      "files": [
+        {
+          "source": "u58_service_state.py",
+          "name": "u58_service_state.py"
+        },
+        {
+          "source": "u58_states.csv",
+          "name": "u58_states.csv"
+        },
+        {
+          "source": "u58_swapped.csv",
+          "name": "u58_swapped.csv"
+        }
+      ],
+      "requirements": "Python 3.12와 표준 라이브러리를 사용해요. 세 파일을 같은 폴더에 두고 PowerShell 또는 Bash에서 실행해요. 관리자 권한이나 SNMP 서비스는 필요 없어요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u58_service_state.py u58_states.csv",
+          "exitCode": 0,
+          "expected": "stopped에는 enabled, manual에는 running이 나와요. quiet에는 none이 남고, 나머지 두 기록은 오류나 미수집을 표시해요."
+        },
+        {
+          "command": "python -I -B -X utf8 u58_service_state.py u58_swapped.csv",
+          "exitCode": 2,
+          "expected": "두 번째 데이터 기록의 값이 해당 칸에 맞지 않아요. 표준 출력은 records-reported=0, 표준 오류는 input error: record 2: unknown state예요."
+        }
+      ],
+      "notes": [
+        "실습은 UTF-8 CSV만 읽어요. PowerShell은 $LASTEXITCODE, Bash는 echo $?로 바로 앞 명령의 숫자 종료 코드를 표시해요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-58-snmp-service-state.zip",
+        "bytes": 4673,
+        "sha256": "67cb50ac8870260d76d1e0248718f49dcec09a71df27770af23058c070a8fe55",
+        "members": {
+          "README.md": "f30cd9e237e3bfab76181b300e8a3ed235117857aa9be1e09c9159c17064df4f",
+          "u58_service_state.py": "241789c42c24d1f771612e4d687b3c4de0f5cc07ed82942246e557d6edbd99a1",
+          "u58_states.csv": "3f0fbde093b5351cc0e3b0a42e583ef680f99d4ad1faef4eb7bda9d2248a58cd",
+          "u58_swapped.csv": "c26e9a00fbdbbf28faf6e5fdc348bdcd1635f698dccce2fcc73745fee82f53dd"
+        }
+      }
     }
   }
 }

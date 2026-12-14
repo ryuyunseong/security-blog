@@ -1,0 +1,3 @@
+case,runtime,startup
+stopped,inactive,enabled
+swapped,enabled,inactive
