@@ -1,0 +1,21 @@
+[modern]
+status = "collected"
+versions = ["v3"]
+
+[mixed]
+status = "collected"
+versions = ["v2c", "v3"]
+
+[older]
+status = "collected"
+versions = ["v1"]
+
+[blank]
+status = "collected"
+versions = []
+
+[retry]
+status = "read-error"
+
+[pending]
+status = "missing"

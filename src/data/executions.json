@@ -3731,6 +3731,69 @@
           "stderr": "input error: record 2: unknown state\n"
         }
       ]
+    },
+    "u-59-snmp-version-evidence": {
+      "recordedAt": "2026-12-15T18:30:19.307585+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29716-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "가상 TOML에 기록한 SNMP 버전 목록 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u59_versions.py",
+        "u59_inventory.toml",
+        "u59_conflict.toml"
+      ],
+      "sourceCodeSha256": "27753a9b9e56b64f7bbb65f164d11dfcc396e7865db28fe13cb683395c0c1e6b",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u59_versions.py u59_inventory.toml",
+          "label": "버전 자료 여섯 건",
+          "recordedAt": "2026-12-15T18:30:19.307585+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 TOML에 기록한 SNMP 버전 목록 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "2ba193dd043d417902c733b1114bccb10ce8551482759bca562313b7fe1ba84e",
+          "sourceFilesSha256": {
+            "u59_versions.py": "2ba193dd043d417902c733b1114bccb10ce8551482759bca562313b7fe1ba84e",
+            "u59_inventory.toml": "fc5ae5c6f21f0bb14bdc0373143c4a95d2d5190cdbc8881d9611fa5eaf1e279e",
+            "u59_conflict.toml": "60134c4f4d0f41875c7a6974046fb3fcbb513452a26df9596286a68aa3234168"
+          },
+          "exitCode": 0,
+          "stdout": "modern legacy=none has-v3=yes\nmixed legacy=v2c has-v3=yes\nolder legacy=v1 has-v3=no\nblank evidence=empty-list\nretry evidence=read-error\npending evidence=missing\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u59_versions.py u59_conflict.toml",
+          "label": "조회 오류에 버전 값이 남은 입력",
+          "recordedAt": "2026-12-15T18:30:21.453425+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29716-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 TOML에 기록한 SNMP 버전 목록 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "2ba193dd043d417902c733b1114bccb10ce8551482759bca562313b7fe1ba84e",
+          "sourceFilesSha256": {
+            "u59_versions.py": "2ba193dd043d417902c733b1114bccb10ce8551482759bca562313b7fe1ba84e",
+            "u59_inventory.toml": "fc5ae5c6f21f0bb14bdc0373143c4a95d2d5190cdbc8881d9611fa5eaf1e279e",
+            "u59_conflict.toml": "60134c4f4d0f41875c7a6974046fb3fcbb513452a26df9596286a68aa3234168"
+          },
+          "exitCode": 2,
+          "stdout": "records-reported=0\n",
+          "stderr": "input error: retry: inconsistent evidence\n"
+        }
+      ]
     }
   }
 }

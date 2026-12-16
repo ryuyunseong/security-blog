@@ -5548,5 +5548,47 @@
     },
     "note": "가상 기록 stopped에서는 실행 상태가 inactive이고 시작 설정은 enabled예요. manual에서는 실행 상태가 active이고 시작 설정은 disabled예요.",
     "caption": "두 사례는 각각 한 시점의 기록이에요. 강조한 칸은 실습 출력에 메모가 남는 값이에요."
+  },
+  "u-59-snmp-version-evidence": {
+    "kind": "compare",
+    "title": "같은 v3가 들어 있는 두 버전 목록",
+    "nodes": [
+      [
+        "modern",
+        "v3",
+        "구버전 없음"
+      ],
+      [
+        "mixed",
+        "v2c",
+        "v3"
+      ]
+    ],
+    "scene": {
+      "layout": "compare",
+      "panels": [
+        {
+          "type": "set",
+          "title": "modern",
+          "values": [
+            "v3"
+          ],
+          "selected": []
+        },
+        {
+          "type": "set",
+          "title": "mixed",
+          "values": [
+            "v2c",
+            "v3"
+          ],
+          "selected": [
+            0
+          ]
+        }
+      ]
+    },
+    "note": "가상 장비 modern의 버전 목록에는 v3만 있어요. mixed의 목록에는 v2c와 v3가 함께 있어요.",
+    "caption": "각 칸은 한 장비에서 사용했다고 가정한 버전 목록이에요. 색을 입힌 v2c는 mixed에서 구버전을 사용했다는 기록이에요."
   }
 }

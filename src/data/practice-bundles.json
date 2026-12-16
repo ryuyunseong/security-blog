@@ -3187,6 +3187,53 @@
           "u58_swapped.csv": "c26e9a00fbdbbf28faf6e5fdc348bdcd1635f698dccce2fcc73745fee82f53dd"
         }
       }
+    },
+    "u-59-snmp-version-evidence": {
+      "files": [
+        {
+          "source": "u59_versions.py",
+          "name": "u59_versions.py"
+        },
+        {
+          "source": "u59_inventory.toml",
+          "name": "u59_inventory.toml"
+        },
+        {
+          "source": "u59_conflict.toml",
+          "name": "u59_conflict.toml"
+        }
+      ],
+      "requirements": "Python 3.12의 표준 라이브러리를 사용해요. 세 파일이 있는 폴더에서 PowerShell 또는 Bash로 실행하세요. 일반 파일 읽기 권한만 필요해요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u59_versions.py u59_inventory.toml",
+          "exitCode": 0,
+          "expected": "여섯 기록을 출력해요. mixed에는 legacy=v2c와 has-v3=yes가 함께 표시돼요. blank, retry, pending은 수집 상태를 보여 줘요."
+        },
+        {
+          "command": "python -I -B -X utf8 u59_versions.py u59_conflict.toml",
+          "exitCode": 2,
+          "expected": "표준 출력은 records-reported=0, 표준 오류는 input error: retry: inconsistent evidence예요. retry에 조회 오류와 버전 값이 함께 들어 있어요."
+        }
+      ],
+      "notes": [
+        "PowerShell은 $LASTEXITCODE, Bash는 echo $?로 바로 앞 Python 명령의 숫자 종료 코드를 읽어요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-59-snmp-version-evidence.zip",
+        "bytes": 4569,
+        "sha256": "b684a0484dae1c78ea62b7cd06ff2a651325b749e193aa2a31e8ebefa1e0d1b1",
+        "members": {
+          "README.md": "bfa07e2ee90dfa1db082b40f39140338a66cf0cd273dccfaed36519d63f54641",
+          "u59_conflict.toml": "60134c4f4d0f41875c7a6974046fb3fcbb513452a26df9596286a68aa3234168",
+          "u59_inventory.toml": "fc5ae5c6f21f0bb14bdc0373143c4a95d2d5190cdbc8881d9611fa5eaf1e279e",
+          "u59_versions.py": "2ba193dd043d417902c733b1114bccb10ce8551482759bca562313b7fe1ba84e"
+        }
+      }
     }
   }
 }
