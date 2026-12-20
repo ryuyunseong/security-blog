@@ -3234,6 +3234,53 @@
           "u59_versions.py": "2ba193dd043d417902c733b1114bccb10ce8551482759bca562313b7fe1ba84e"
         }
       }
+    },
+    "u-60-snmp-community-policy": {
+      "files": [
+        {
+          "source": "u60_lengths.py",
+          "name": "u60_lengths.py"
+        },
+        {
+          "source": "u60_counts.csv",
+          "name": "u60_counts.csv"
+        },
+        {
+          "source": "u60_conflict.csv",
+          "name": "u60_conflict.csv"
+        }
+      ],
+      "requirements": "Python 3.12의 표준 라이브러리를 사용해요. PowerShell 또는 Bash에서 세 파일이 들어 있는 폴더를 작업 위치로 삼으세요. 일반 파일 읽기 권한만 필요해요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u60_lengths.py u60_counts.csv",
+          "exitCode": 0,
+          "expected": "첫 두 행은 모두 9자예요. 최소 10자인 첫 행은 short, 최소 8자인 둘째 행은 meets-length예요. 끝의 두 행은 조회 오류와 미수집을 표시해요."
+        },
+        {
+          "command": "python -I -B -X utf8 u60_lengths.py u60_conflict.csv",
+          "exitCode": 2,
+          "expected": "표준 출력은 rows-reported=0이고 표준 오류에 input error: row 2: unavailable record has values가 나와요. 미수집 행의 조합과 길이 칸에 값이 들어 있기 때문이에요."
+        }
+      ],
+      "notes": [
+        "PowerShell은 $LASTEXITCODE, Bash는 echo $?로 바로 앞 명령의 숫자 종료 코드를 읽어요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-60-snmp-community-policy.zip",
+        "bytes": 4787,
+        "sha256": "b5455072ee3d71ee39bff1447a1d88012f479a75013a2dc19fb414a4979d56d3",
+        "members": {
+          "README.md": "d25398d25fc7755c1b25f8b12b5b636463181c29b2b258d12aeec1782bfb2bf0",
+          "u60_conflict.csv": "60db93f43456342fb802af6e547e66b8c42b63a7ca7440f04262fb7443a51355",
+          "u60_counts.csv": "db81dbda4ab017aec8c75963cf03af279adaf6a3149d1e0380558271833828ab",
+          "u60_lengths.py": "8272c4913e61b5c03d61f8d5d7b4b3a14914914d9e2e2025b059869ef805fe75"
+        }
+      }
     }
   }
 }

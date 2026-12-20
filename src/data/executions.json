@@ -3794,6 +3794,69 @@
           "stderr": "input error: retry: inconsistent evidence\n"
         }
       ]
+    },
+    "u-60-snmp-community-policy": {
+      "recordedAt": "2026-12-19T22:21:12.127409+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29728-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "가상 CSV에 기록한 문자 조합별 길이 조건 비교",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u60_lengths.py",
+        "u60_counts.csv",
+        "u60_conflict.csv"
+      ],
+      "sourceCodeSha256": "58e453add20a7d6df18dd5c39f6024663c0499b9e4209c265332a46d7934f9e0",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u60_lengths.py u60_counts.csv",
+          "label": "가상 길이와 수집 상태 여섯 건",
+          "recordedAt": "2026-12-19T22:21:12.127409+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29728-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 CSV에 기록한 문자 조합별 길이 조건 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "8272c4913e61b5c03d61f8d5d7b4b3a14914914d9e2e2025b059869ef805fe75",
+          "sourceFilesSha256": {
+            "u60_lengths.py": "8272c4913e61b5c03d61f8d5d7b4b3a14914914d9e2e2025b059869ef805fe75",
+            "u60_counts.csv": "db81dbda4ab017aec8c75963cf03af279adaf6a3149d1e0380558271833828ab",
+            "u60_conflict.csv": "60db93f43456342fb802af6e547e66b8c42b63a7ca7440f04262fb7443a51355"
+          },
+          "exitCode": 0,
+          "stdout": "row=1 length=9 minimum=10 result=short\nrow=2 length=9 minimum=8 result=meets-length\nrow=3 length=10 minimum=10 result=meets-length\nrow=4 length=8 minimum=8 result=meets-length\nrow=5 evidence=read-error\nrow=6 evidence=missing\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u60_lengths.py u60_conflict.csv",
+          "label": "미수집인데 값이 들어 있는 입력",
+          "recordedAt": "2026-12-19T22:21:13.802722+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29728-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 CSV에 기록한 문자 조합별 길이 조건 비교",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "8272c4913e61b5c03d61f8d5d7b4b3a14914914d9e2e2025b059869ef805fe75",
+          "sourceFilesSha256": {
+            "u60_lengths.py": "8272c4913e61b5c03d61f8d5d7b4b3a14914914d9e2e2025b059869ef805fe75",
+            "u60_counts.csv": "db81dbda4ab017aec8c75963cf03af279adaf6a3149d1e0380558271833828ab",
+            "u60_conflict.csv": "60db93f43456342fb802af6e547e66b8c42b63a7ca7440f04262fb7443a51355"
+          },
+          "exitCode": 2,
+          "stdout": "rows-reported=0\n",
+          "stderr": "input error: row 2: unavailable record has values\n"
+        }
+      ]
     }
   }
 }
