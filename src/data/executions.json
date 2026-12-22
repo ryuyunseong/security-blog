@@ -3857,6 +3857,69 @@
           "stderr": "input error: row 2: unavailable record has values\n"
         }
       ]
+    },
+    "u-61-snmp-source-networks": {
+      "recordedAt": "2026-12-21T18:42:19.432210+09:00",
+      "environment": {
+        "os": "Windows-11-10.0.29728-SP0",
+        "python": "3.12.1",
+        "shell": "PowerShell",
+        "scope": "가상 IPv4 출발지 범위와 관리 주소의 포함 관계",
+        "pythonSsl": "미사용",
+        "openssl": "미사용"
+      },
+      "preparationFiles": [
+        "u61_sources.py",
+        "u61_rules.csv",
+        "u61_hostbits.csv"
+      ],
+      "sourceCodeSha256": "eeca8c056548c38b296ed6ddb124c79b01f40e82a2d2f0de66c2e9589cfd212e",
+      "runs": [
+        {
+          "command": "python -I -B -X utf8 u61_sources.py u61_rules.csv 192.0.2.10",
+          "label": "출발지 범위 세 개와 수집 상태 두 건",
+          "recordedAt": "2026-12-21T18:42:19.432210+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29728-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 IPv4 출발지 범위와 관리 주소의 포함 관계",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "4953fe333b8e363d3a4f43ac7186a41d04bf1bba7f07d47240d2f5c49236aa41",
+          "sourceFilesSha256": {
+            "u61_sources.py": "4953fe333b8e363d3a4f43ac7186a41d04bf1bba7f07d47240d2f5c49236aa41",
+            "u61_rules.csv": "5023800e226d89635566f59b6975fa4a1a3e527a54efd6e052d4c282d233aac3",
+            "u61_hostbits.csv": "0323e8a7c9e8dcc9355bbdb99c9d7ceebbab613b0920a516574a7d7cf4651c21"
+          },
+          "exitCode": 0,
+          "stdout": "row=1 network=192.0.2.8/30 match=inside\nrow=2 network=192.0.2.12/30 match=outside\nrow=3 network=0.0.0.0/0 match=inside\nrow=4 evidence=read-error\nrow=5 evidence=missing\n",
+          "stderr": ""
+        },
+        {
+          "command": "python -I -B -X utf8 u61_sources.py u61_hostbits.csv 192.0.2.10",
+          "label": "호스트 비트가 남은 입력",
+          "recordedAt": "2026-12-21T18:42:21.277564+09:00",
+          "environment": {
+            "os": "Windows-11-10.0.29728-SP0",
+            "python": "3.12.1",
+            "shell": "PowerShell",
+            "scope": "가상 IPv4 출발지 범위와 관리 주소의 포함 관계",
+            "pythonSsl": "미사용",
+            "openssl": "미사용"
+          },
+          "sourceCodeSha256": "4953fe333b8e363d3a4f43ac7186a41d04bf1bba7f07d47240d2f5c49236aa41",
+          "sourceFilesSha256": {
+            "u61_sources.py": "4953fe333b8e363d3a4f43ac7186a41d04bf1bba7f07d47240d2f5c49236aa41",
+            "u61_rules.csv": "5023800e226d89635566f59b6975fa4a1a3e527a54efd6e052d4c282d233aac3",
+            "u61_hostbits.csv": "0323e8a7c9e8dcc9355bbdb99c9d7ceebbab613b0920a516574a7d7cf4651c21"
+          },
+          "exitCode": 2,
+          "stdout": "rows-reported=0\n",
+          "stderr": "input error: row 2: invalid network or host bits\n"
+        }
+      ]
     }
   }
 }

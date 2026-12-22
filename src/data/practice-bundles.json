@@ -3281,6 +3281,53 @@
           "u60_lengths.py": "8272c4913e61b5c03d61f8d5d7b4b3a14914914d9e2e2025b059869ef805fe75"
         }
       }
+    },
+    "u-61-snmp-source-networks": {
+      "files": [
+        {
+          "source": "u61_sources.py",
+          "name": "u61_sources.py"
+        },
+        {
+          "source": "u61_rules.csv",
+          "name": "u61_rules.csv"
+        },
+        {
+          "source": "u61_hostbits.csv",
+          "name": "u61_hostbits.csv"
+        }
+      ],
+      "requirements": "Python 3.12의 표준 라이브러리를 사용해요. PowerShell 또는 Bash에서 세 파일이 들어 있는 폴더를 작업 위치로 삼으세요. 일반 파일 읽기 권한만 필요해요.",
+      "readmeShells": [
+        "powershell",
+        "bash"
+      ],
+      "steps": [
+        {
+          "command": "python -I -B -X utf8 u61_sources.py u61_rules.csv 192.0.2.10",
+          "exitCode": 0,
+          "expected": "첫 행과 셋째 행은 inside, 둘째 행은 outside예요. 끝의 두 행은 각각 조회 오류와 미수집을 표시해요."
+        },
+        {
+          "command": "python -I -B -X utf8 u61_sources.py u61_hostbits.csv 192.0.2.10",
+          "exitCode": 2,
+          "expected": "표준 출력은 rows-reported=0이고 표준 오류에 input error: row 2: invalid network or host bits가 나와요. 둘째 행의 값은 /30 네트워크의 시작 주소가 아니에요."
+        }
+      ],
+      "notes": [
+        "PowerShell은 $LASTEXITCODE, Bash는 echo $?로 바로 앞 명령의 숫자 종료 코드를 읽어요."
+      ],
+      "archive": {
+        "path": "downloads/bundles/u-61-snmp-source-networks.zip",
+        "bytes": 4692,
+        "sha256": "7432ca964d1452640c63bc5cdd9e895222e23d2b1b25a0e51f15ce504b7ac7a3",
+        "members": {
+          "README.md": "755cfaf6dc39b7488457003f2d0076ee79c24d7ee77a07223952f68bcfd6f2ed",
+          "u61_hostbits.csv": "0323e8a7c9e8dcc9355bbdb99c9d7ceebbab613b0920a516574a7d7cf4651c21",
+          "u61_rules.csv": "5023800e226d89635566f59b6975fa4a1a3e527a54efd6e052d4c282d233aac3",
+          "u61_sources.py": "4953fe333b8e363d3a4f43ac7186a41d04bf1bba7f07d47240d2f5c49236aa41"
+        }
+      }
     }
   }
 }
